@@ -12,7 +12,9 @@ Gói này giúp Claude dựng video dọc 9:16 kiểu vlog bất động sản t
 
 ## Cài lên máy mới
 
-1. Chép **cả thư mục** `SKILL DỰNG CAPCUT BDS` sang máy mới, đặt ở đâu cũng được.
+1. Lấy gói về máy mới bằng một trong hai cách:
+   - Chép **cả thư mục** `SKILL DỰNG CAPCUT BDS`, đặt ở đâu cũng được.
+   - Tải từ GitHub (repo private, đăng nhập tài khoản phudangngoc244). Trên GitHub bấm **Code → Download ZIP** rồi giải nén, hoặc dùng lệnh `git clone https://github.com/phudangngoc244/capcut-bds-vlog.git`. Bản trên GitHub không có model Whisper (1,6 GB); `CAI-DAT.bat` sẽ hỏi để tải.
 2. Cài **CapCut desktop**, mở lên một lần và đăng nhập.
 3. Cài **Claude**: app Claude desktop, dùng tab Code, hoặc Claude Code CLI.
 4. Bấm đúp **`CAI-DAT.bat`**. Script sẽ:
