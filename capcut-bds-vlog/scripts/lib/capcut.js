@@ -233,6 +233,10 @@ function createEdit(opts) {
     return assetMat[key];
   }
   function sfx(key, t, vol = 0.4, len) { const a = audioAsset(key); const L = Math.min(len || a.dur, a.dur); aseg(a.id, 0, L, Math.max(0, t), vol); }
+  // place an arbitrary [s0,s1) range of a longer audio file — unlike sfx(), the source doesn't have to start at 0, so the file can
+  // carry extra handle before/after the part actually used (e.g. a full recording sped up, trimmed only via source_timerange so the
+  // person can still drag the clip's edges in CapCut to reveal more of it).
+  function clipAudio(key, s0, s1, t, vol = 1, o = {}) { const a = audioAsset(key); aseg(a.id, s0, s1, Math.max(0, t), vol, o); }
   let musicCfg = null;
   function music(key, o = {}) { musicCfg = Object.assign({ key, low: 0.14, high: 0.6, start: 0, fadeIn: 0.6, fadeOut: 2.5, mergeGap: 1.2, pre: 0.2, post: 0.25 }, o); }
   let autoCfg = null;
@@ -300,7 +304,7 @@ function createEdit(opts) {
     return r;
   }
 
-  return { main, mainUntil, cutout, overlay, vo, V, at, text, sfx, music, autoSfx, now, build, save, layout, eff, cuts, info };
+  return { main, mainUntil, cutout, overlay, vo, V, at, text, sfx, clipAudio, music, autoSfx, now, build, save, layout, eff, cuts, info };
 }
 
 module.exports = { createEdit, layout, eff, CATALOG, SFX_INDEX, us, uid, clone };
