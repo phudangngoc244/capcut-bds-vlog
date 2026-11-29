@@ -1,0 +1,74 @@
+{
+ "swish": {
+  "file": "b1a4a2a65f2e152a864be94637be9e83.mp3",
+  "name": "swish_whoosh (large)",
+  "dur": 0.787,
+  "use": "whoosh ngắn cho cắt cảnh"
+ },
+ "whoosh": {
+  "file": "ff3e14abdef935384abb404968490fc1.mp3",
+  "name": "Simple Whoosh sound",
+  "dur": 2.769,
+  "use": "whoosh dài"
+ },
+ "whoosh2": {
+  "file": "bfe7fc99772b8591bd95ef68634f0374.mp3",
+  "name": "Whoosh movie 6",
+  "dur": 2.368,
+  "use": "whoosh điện ảnh"
+ },
+ "wind": {
+  "file": "07ccdf792f8712dcfd4301795a0939ae.mp3",
+  "name": "wind noise_whoosh",
+  "dur": 3.46,
+  "use": "gió rít (vật rơi)"
+ },
+ "pop": {
+  "file": "6238aa6c3491fbc9af81e0e8afcb5931.mp3",
+  "name": "Pop",
+  "dur": 0.364,
+  "use": "chữ to bật ra"
+ },
+ "click": {
+  "file": "25b5bc6c42f453173fbf056859eec22b.mp3",
+  "name": "Mouse click",
+  "dur": 0.743,
+  "use": "chữ script / mở cửa"
+ },
+ "ding": {
+  "file": "9028c127175d48e425b368958fc794c1.mp3",
+  "name": "Ding",
+  "dur": 1.153,
+  "use": "điểm nhấn số căn, giá"
+ },
+ "shutter": {
+  "file": "95b3357745265bf369e8e149614a7f75.mp3",
+  "name": "Camera shutter",
+  "dur": 1,
+  "use": "ảnh tư liệu"
+ },
+ "impact": {
+  "file": "590dc4258d51c97601f6077abf74c8a7.mp3",
+  "name": "Impact",
+  "dur": 2.465,
+  "use": "chữ to sau lưng người, va chạm"
+ },
+ "boom": {
+  "file": "4fe34f4e5964972cef58dc459dc5da36.mp3",
+  "name": "Impact boom",
+  "dur": 5.669,
+  "use": "toà nhà đáp đất, boom lớn"
+ },
+ "sparkle": {
+  "file": "c09cad2d2b576248bec22e97dfc113a8.mp3",
+  "name": "Sparkle",
+  "dur": 1,
+  "use": "kết video, lấp lánh"
+ },
+ "music_inspiring": {
+  "file": "bc30c9d10c765cbb8f2868cc6aa00474.mp3",
+  "name": "Inspiring Cinematic Story",
+  "dur": 131.368,
+  "use": "nhạc nền truyền cảm hứng (CapCut)"
+ }
+}

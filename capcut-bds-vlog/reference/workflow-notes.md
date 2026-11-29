@@ -1,0 +1,55 @@
+# Style rules and lessons (Solar Park 902, Nov 2026)
+
+## Look & pacing (vertical TikTok real-estate vlog)
+- 9:16, 1080×1920, 60–90 s. Cuts every 1.5–3.5 s on B-roll, longer (4–7 s) on presenter shots. All clip audio muted (vol 0) when a
+  voice-over is used; keep clip audio only for real on-camera speech you want (then don't overlap TTS on it).
+- Voice-led editing: place VO lines first, then cut the picture to them. Small gaps 0.2–0.5 s between lines, ~0.15–0.7 s lead-in after a cut.
+- Section structure that worked: hook (strong visual first — e.g. AI building drop — then presenter) → milestone/archive → coming back
+  → procedure/handover → emotional moment (door opening) → ending (balcony/view, night shot fading out, big brand title).
+- Only one archive photo? Use it 2–3 times with different crops (`scale` 2–2.3, x/y offset) on a blurred background (`blur: true`),
+  each with a camera shutter SFX.
+
+## Text
+- Three styles: `big` gold #FFC62E heavy with dark stroke (key word of the line, CAPS), `wh` white bold (lead-in phrase above),
+  `sc` light-blue script, rotated −5…−6° (emotional tail). 2–3 texts per VO line, timed to word fractions with `at(id, f)`.
+- Never let text overflow: the builder measures with the real font and caps width at 84 % of the frame. If `fitted` shows a big word
+  below ~1.3 scale, shorten the text instead of accepting tiny letters. Long `wh` lines (> 25 chars) shrink too.
+- Vary animations: the builder rotates through pools of in/out animations so consecutive texts never share an exit (the user
+  disliked every text leaving with the same zoom-out). Use `loop: 'Nhịp tim'` / `'Nảy nhẹ'` for the single most important word.
+- Big words **behind the presenter**: `back: true` + a `cutout()` copy of the same shot (same source range, offset +0.3 s, ending 0.3 s
+  before the cut) on the cut-out track, then **Xoá tự động** in CapCut. Put back-text at `layout.presenter(headY).big` so it sits
+  behind the head/shoulders, small text above, script below. Never put front text over the face.
+- On shots without a presenter use `layout.noPresenter` (upper-middle of frame).
+
+## Audio
+- Music: one track (CapCut "Inspiring Cinematic Story" bundled), 0.6 where there is no voice, ducked to 0.14 under voice
+  (merged spans, 0.2 s before / 0.25 s after, 0.2 s fades), 0.6 s fade-in, 2.5 s fade-out.
+- TTS voice volume 1.15. Vietnamese male voice that sounds good: **Chàng Trai Điềm Đạm** (tone_speaker ICL_uranus_vi_male_jtcf).
+- SFX: whoosh/swish on every transition (vol 0.28–0.4, started 0.3–0.9 s before the cut), pop on big words, low impact for
+  behind-presenter words, click on script words, shutter on photos, ding on a key number (apartment code), click on door opening,
+  sparkle at the end, wind + boom + impact for the AI building drop (touchdown).
+
+## AI building-drop shot
+- Take an end frame of the real building from the footage (same angle as the presenter shot that follows), generate an "empty lot"
+  version with CapCut AI image (edit-with-reference; keep camera angle, remove all buildings), then CapCut AI video with first frame =
+  empty lot, last frame = real building, model **Seedance 2.0 Fast** (≈ 65 credits; Seedance 2.5 costs 480–1180).
+- Prompt that worked (English): "Cinematic real-estate shot, locked-off camera, low angle looking up. It starts on an empty dirt lot under
+  a bright blue sky. Suddenly a massive modern high-rise apartment tower drops straight down from the sky at high speed, slams into the
+  ground with a heavy impact, the camera shakes slightly, a burst of dust spreads out along the ground and quickly settles, revealing the
+  finished tower, its lobby, palm trees and the white sculpture exactly as in the final frame. Photorealistic, natural daylight, no text, no people."
+- In the edit, slow the touchdown (0.45–1.05 s at speed 0.6), show the brand title right after touchdown, and do not reveal the building
+  earlier in the video (no tilt-up of the tower before the drop).
+
+## Pitfalls met
+- CapCut overwrites the draft when the editor closes → write only with the editor closed; reopen to see changes.
+- Clip durations: use media.json (ffprobe); `mainUntil` clamps to the clip's real length.
+- Footage 2052×3560 is slightly wider than 9:16 → builder auto-scales near-9:16 clips to cover (no black bars).
+- Whisper on silent clips hallucinates; ffmpeg's whisper filter path parser breaks on `E:` → run from the model folder with relative paths,
+  output `-f null NUL` on Windows. drawtext crashes without `fontfile=`.
+- Ripple-inserting into an existing draft (shifting segments) is error-prone — e.g. the music must also shift `source_timerange.start`
+  or it repeats. Rebuilding the whole draft from build.js is simpler and repeatable.
+- TTS reads numbers/English oddly: write "2 năm", brand names as pronounced ("Sola Park"). Check durations in tts.json; the voice is faster
+  than a human, so the script usually needs ~20–30 % trimming, not more.
+- No footage for something the script says (e.g. receiving keys)? Use the closest real moment (standing at the door, opening it) and tell the user.
+- Windows focus: the Claude app or Explorer can steal focus between computer-use steps; re-focus CapCut (click its title bar or open_application) before keys.
+- CapCut's Save dialog sometimes ignores Enter after typing a path → Ctrl+A, type the full path, click Save.

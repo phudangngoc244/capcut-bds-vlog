@@ -1,0 +1,10 @@
+# Whisper model (1.6 GB, over GitHub limit) - setup.ps1 downloads it
+models/
+
+# installed per machine
+node_modules/
+capcut-bds-vlog/config.json
+
+# build outputs / backups
+out_draft*.json
+_claude_backups/
