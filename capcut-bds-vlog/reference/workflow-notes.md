@@ -40,7 +40,23 @@
 - In the edit, slow the touchdown (0.45–1.05 s at speed 0.6), show the brand title right after touchdown, and do not reveal the building
   earlier in the video (no tilt-up of the tower before the drop).
 
+## Using real on-camera speech instead of TTS/recordings
+When a shot already has the presenter speaking the script on camera (check `tools/transcribe.js` output for real sentences, not the
+"subscribe…" hallucination), prefer its own audio over TTS or a separate recording:
+- Give that `main()` call `vol: 1` (not the default 0) so the clip's own sound plays.
+- Don't cut away to other footage mid-sentence — split the AUDIO path (another take, a cutaway) only if you can also pull the
+  original clip's audio out as its own continuous layer; otherwise keep ONE continuous shot for the whole line, like any other sync-sound take.
+- `vo()`/`at()` assume a line's duration comes from `tts`/`recordings.json`; a real-audio line doesn't have that, so just use the
+  clip's own start time (the `main()` return value) as a local offset and add the transcript's own timestamps directly:
+  `text(clipStart + 1.2, clipStart + 2.4, 'GẮN BÓ', 'big', ..., { back: true })`. `cutout()` for a back-text word takes the same
+  offsets. Re-running transcribe.js after any trim keeps these timestamps accurate.
+
 ## Pitfalls met
+- Music bed shorter than the video: `E.music()` now loops the track from its start rather than requesting an out-of-range
+  source position (which CapCut would reject). Still prefer a music file at least as long as the video when one is available.
+- Don't leave the editor open across a turn boundary — if you reinstall the draft while the project is still open in CapCut,
+  the stale in-memory version can get written back over your new file on its next autosave. Fully close CapCut
+  (`taskkill /F /IM CapCut.exe /T`) before `install_draft.js`, and again after any verification pass in the UI, before ending the turn.
 - CapCut overwrites the draft when the editor closes → write only with the editor closed; reopen to see changes.
 - Clip durations: use media.json (ffprobe); `mainUntil` clamps to the clip's real length.
 - Footage 2052×3560 is slightly wider than 9:16 → builder auto-scales near-9:16 clips to cover (no black bars).

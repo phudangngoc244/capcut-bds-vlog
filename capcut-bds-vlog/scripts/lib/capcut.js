@@ -253,8 +253,18 @@ function createEdit(opts) {
       let mt = 0; const spans = [];
       for (const v of voiced) { if (v.s - mc.pre > mt) spans.push([mt, v.s - mc.pre, mc.high]); spans.push([Math.max(mt, v.s - mc.pre), v.e + mc.post, mc.low]); mt = v.e + mc.post; }
       spans.push([mt, TOTAL, mc.high]);
-      if (TOTAL + mc.start > MUS.dur) console.warn('WARNING: music is shorter than the video');
-      spans.forEach(([a, b, vol], i) => { if (b - a > 0.05) aseg(MUS.id, a + mc.start, b + mc.start, a, vol, { track: 'music', fadeIn: i === 0 ? mc.fadeIn : 0.2, fadeOut: i === spans.length - 1 ? mc.fadeOut : 0.2 }); });
+      // a span can run past the music file's own length (video longer than the track) — loop it from the top rather
+      // than request an out-of-range source position, which CapCut would reject.
+      function placeMusicSpan(t0, t1, vol, fadeIn, fadeOut) {
+        let t = t0, s = (t0 + mc.start) % MUS.dur; if (s < 0) s += MUS.dur;
+        let remain = t1 - t0, first = true;
+        while (remain > 0.02) {
+          const piece = Math.min(remain, MUS.dur - s);
+          aseg(MUS.id, s, s + piece, t, vol, { track: 'music', fadeIn: first ? fadeIn : 0, fadeOut: remain - piece <= 0.02 ? fadeOut : 0 });
+          t += piece; remain -= piece; s = 0; first = false;
+        }
+      }
+      spans.forEach(([a, b, vol], i) => { if (b - a > 0.05) placeMusicSpan(a, b, vol, i === 0 ? mc.fadeIn : 0.2, i === spans.length - 1 ? mc.fadeOut : 0.2); });
     }
     // automatic SFX: whoosh on every transition, pop/impact on big words, click on script words
     if (autoCfg) {
