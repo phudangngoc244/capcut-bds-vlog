@@ -51,6 +51,20 @@ When a shot already has the presenter speaking the script on camera (check `tool
   `text(clipStart + 1.2, clipStart + 2.4, 'GẮN BÓ', 'big', ..., { back: true })`. `cutout()` for a back-text word takes the same
   offsets. Re-running transcribe.js after any trim keeps these timestamps accurate.
 
+## Speeding up a recorded voice line
+`ffmpeg -af atempo=1.2` (range 0.5–2.0, chain two calls to go further) shortens a line while keeping pitch natural — verify with
+`transcribe.js` that it still transcribes the same text. Since every cut tied to that line is driven by `V[id].s/.e`, re-running
+build.js with the new (shorter) duration in recordings.json automatically pulls in every dependent main()/mainUntil()/text() call —
+no manual re-timing needed, just re-build and skim the printed summary for anything that went too short or negative.
+
+## Manual background-removal touch-ups: don't attempt via computer-use
+CapCut's "Xóa tuỳ chỉnh" (custom/manual brush) mode under Xoá nền needs continuous mouse-feedback (seeing the brush cursor and the
+live mask as you drag) that a screenshot-then-act loop can't reliably provide — a single blind drag on the preview canvas triggered
+an unrelated transform/duplicate instead of painting, with no visible confirmation the right tool was even armed. If "Xoá tự động"
+leaves visible errors (common on dark clothing against a dark background), don't try to brush-correct it yourself: name the exact
+clip and timestamp to the user and let them fix it in the UI, where they get the real-time feedback this needs. Always verify with
+`git diff`-style re-opening (or just re-run check_draft.js) that an aborted attempt didn't get saved — close CapCut without Ctrl+S if unsure.
+
 ## Pitfalls met
 - Music bed shorter than the video: `E.music()` now loops the track from its start rather than requesting an out-of-range
   source position (which CapCut would reject). Still prefer a music file at least as long as the video when one is available.
