@@ -123,6 +123,8 @@ function createEdit(opts) {
   const newTrack = (type, name = '') => ({ id: uid(), type, segments: [], flag: 0, attribute: 0, name, is_default_name: !name });
   const mainT = newTrack('video'), ovT = newTrack('video'), cutT = newTrack('video');
 
+  // a longer, gentler cross-cut reads as calmer — but never let it eat more than ~35% of a short clip
+  function autoTdur(clipDurSec) { return Math.min(1.0, Math.max(0.35, clipDurSec * 0.35)); }
   function videoSeg(track, name, s0, s1, T, o = {}) {
     const sp = o.speed || 1;
     const seg = clone(base.vseg);
@@ -132,7 +134,7 @@ function createEdit(opts) {
     seg.target_timerange = { start: us(T), duration: d };
     seg.volume = o.vol ?? 0; seg.last_nonzero_volume = 1;
     seg.extra_material_refs = common(['speed', 'ph', 'canvas', 'scm', 'color', 'vsep'], { speed: sp, blur: o.blur });
-    if (o.trans) seg.extra_material_refs.push(transMaterial(o.trans, o.tdur || 0.45));
+    if (o.trans) seg.extra_material_refs.push(transMaterial(o.trans, o.tdur || autoTdur((s1 - s0) / sp)));
     if (o.anims) seg.extra_material_refs.push(animMaterial(o.anims, d, 'video'));
     const sc = (o.fit || info(name).type === 'photo' ? 1 : coverScale(name)) * (o.scale || 1);
     seg.clip.scale = { x: sc, y: sc }; seg.uniform_scale = { on: true, value: sc };

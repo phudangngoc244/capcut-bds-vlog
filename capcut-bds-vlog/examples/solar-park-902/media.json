@@ -262,5 +262,45 @@
   "w": 720,
   "h": 1280,
   "audio": false
+ },
+ "event_top10": {
+  "path": "E:/@VLOG/PROJECT/Chinh 902 Solar Park/Footage/1795957149446_2236183097653630598_2236183097653630598_b584f32692db21d5c6d41af101942b77.jpg",
+  "type": "photo",
+  "dur": 0,
+  "w": 1678,
+  "h": 2048,
+  "audio": false
+ },
+ "event_booking_grid": {
+  "path": "E:/@VLOG/PROJECT/Chinh 902 Solar Park/Footage/1795957149463_2236183097653630598_2236183097653630598_7ab9b436528b4155d7fe5e83aa4814c3.jpg",
+  "type": "photo",
+  "dur": 0,
+  "w": 701,
+  "h": 757,
+  "audio": false
+ },
+ "event_4h95": {
+  "path": "E:/@VLOG/PROJECT/Chinh 902 Solar Park/Footage/1795957149475_2236183097653630598_2236183097653630598_83678dfe348c2be3597f7fb42b19fa72.jpg",
+  "type": "photo",
+  "dur": 0,
+  "w": 2048,
+  "h": 1827,
+  "audio": false
+ },
+ "event_4000booking": {
+  "path": "E:/@VLOG/PROJECT/Chinh 902 Solar Park/Footage/1795957149486_2236183097653630598_2236183097653630598_438ecc272b46f7c98bc57bf908734ebb.jpg",
+  "type": "photo",
+  "dur": 0,
+  "w": 1478,
+  "h": 2047,
+  "audio": false
+ },
+ "IMG_signing": {
+  "path": "E:/@VLOG/PROJECT/Chinh 902 Solar Park/Footage/1795974095839_2236183097653630598_2236183097653630598.mp4",
+  "type": "video",
+  "dur": 7.633333,
+  "w": 720,
+  "h": 1280,
+  "audio": true
  }
 }

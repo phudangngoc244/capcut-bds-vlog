@@ -68,16 +68,21 @@ If the user changed things by hand in CapCut, ask before reinstalling over them.
 ```js
 const { createEdit } = require('SK/scripts/lib/capcut');
 const E = createEdit({ media, tts, assetDir /* SFX copied here */, canvas: {w:1080,h:1920}, styles?, inPools?, outPool?, transitions? });
-E.main(name, s0, s1, { speed, trans /* name | null */, tdur, blur /* photo on blurred bg */, scale, x, y, anims, vol, fit }) // → start time
+E.main(name, s0, s1, { speed, trans /* name | null */, tdur /* default: auto, scaled to clip length */, blur /* photo on blurred bg */, scale, x, y, anims, vol, fit }) // → start time
 E.mainUntil(name, s0, untilTime, opts)   // fill main track up to a timeline time
 E.cutout(name, s0, s1, atTime, opts)     // presenter copy above back-texts (needs Xoá nền in UI)
 E.overlay(name, s0, s1, atTime, opts)    // B-roll overlay track
 E.vo(id, atTime) → end time;  E.V[id] = {s,e,d};  E.at(id, fraction) → time inside a VO line;  E.now() → main track end
+E.clipAudio(key, s0, s1, atTime, vol, opts)  // an arbitrary slice of a longer file (real recording, kept full-length so it's draggable)
 E.text(t0, t1, str, 'big'|'wh'|'sc', y, { back /* behind presenter */, scale, rot, x, inA, outA, loop, noSfx })
 E.layout.presenter(headY) → {small, big, script} y-positions;  E.layout.noPresenter
 E.music(key, { low: .14, high: .6, start })   E.autoSfx({ from })   E.sfx(key, t, vol, maxLen)
 E.save(file)   // builds draft + copies used SFX to assetDir + prints summary
 ```
+For a real recorded line (not TTS), write a small `rvo(id, atTime)` in build.js around `clipAudio` — see "Several sentences in one
+recorded take" and "Using real on-camera speech instead of TTS" in `reference/workflow-notes.md` for the pattern (full file kept as
+the asset with the sentence picked out via `s0`/`s1`, optionally a `lines` array for a multi-sentence take) and for when to use the
+clip's own on-camera audio instead of a separate recording.
 Media names = file names without extension (from media.json). SFX/music keys: `assets/sfx/sfx.json`
 (swish, whoosh, whoosh2, wind, pop, click, ding, shutter, impact, boom, sparkle, music_inspiring); any absolute audio path also works
 with `opts.audioDur[path]`. Effect names (transitions, text in/out/loop, video anims) are the Vietnamese CapCut titles:

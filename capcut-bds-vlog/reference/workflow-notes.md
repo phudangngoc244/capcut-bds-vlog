@@ -65,6 +65,36 @@ leaves visible errors (common on dark clothing against a dark background), don't
 clip and timestamp to the user and let them fix it in the UI, where they get the real-time feedback this needs. Always verify with
 `git diff`-style re-opening (or just re-run check_draft.js) that an aborted attempt didn't get saved — close CapCut without Ctrl+S if unsure.
 
+## Several sentences in one recorded take
+A single recording often reads a whole paragraph (sảnh + lễ tân, or bếp + điều hòa + vệ sinh). Don't split it into separate
+recordings — keep it one `clipAudio()` slice (one continuous take, one audio asset) and add a `"lines":[{s0,s1,text}]` array to its
+`recordings.json` entry, times in the **same time-base as the file itself** (i.e. already divided by the speed factor, matching
+`s0`/`s1`). Then `rvo(id, atTime)` returns `{end, lines:[{s,e,text}]}` with each line's absolute timeline position, so you can cut the
+picture and place a label on each sentence while the voice keeps running underneath, unbroken, across all the cutaways.
+
+## When the script changes shape, rebuild the section outright
+A revised script rarely just swaps sentences — it reshapes whole sections (a milestone section can vanish, an amenities tour can appear
+in its place). Don't try to patch the old section's structure to fit; delete it and write the new section fresh against the new
+recordings, re-picking footage from scratch for each line. Carry forward only what still matches 1:1 (e.g. the hook and "trở lại"
+real-camera audio, if the new script still says the same thing there). Drop every recording/material the new script no longer uses —
+don't leave old `rXX` entries around "just in case".
+- When the user hands you one specific new footage file for one specific new line, look at what that clip actually shows before
+  picking a spot for it — it's usually an exact, obvious match (a clip of someone signing papers, given alongside a line about also
+  being a buyer, is the signing itself — use the whole clip, don't go hunting for something else).
+
+## If text feels cluttered or "crowds the face"
+This is almost always a *count* problem before it's a *position* problem. First cut: one standout word per beat, not one per clause —
+drop the small lead-in and script-tail captions around it entirely for that stretch (the spoken line alone carries the rest; a dense
+run of word → BIG WORD → word → BIG WORD → script in 7–8 s is the complaint, not any single word's placement). Only after thinning it
+out, if a `back:true` word still sits too close to the face in that particular shot, nudge its own `y` down (e.g. `layout.presenter(h).big - 0.25`
+for that call only) rather than changing the shared `layout.presenter` default, since the right offset depends on where the head sits
+in that specific shot.
+
+## Transition length, scaled to the clip
+`autoTdur(clipDurationSeconds)` in capcut.js is now the default `tdur` whenever a transition is requested without one: ~35% of the
+clip's own on-screen length, clamped to 0.35–1.0 s. A long clip reads calmer with a full 1 s cross-cut; a 1.5 s clip would lose most of
+itself to a 1 s transition, so it's capped down automatically. Pass an explicit `tdur` only to override this per cut.
+
 ## Pitfalls met
 - Music bed shorter than the video: `E.music()` now loops the track from its start rather than requesting an out-of-range
   source position (which CapCut would reject). Still prefer a music file at least as long as the video when one is available.
